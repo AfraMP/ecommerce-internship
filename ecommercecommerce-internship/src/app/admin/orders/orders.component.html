@@ -1,0 +1,44 @@
+<div class="main">
+    <nav class="sidenav">
+        <ul>
+            <h1>Shopping Cart</h1>
+            <li><a routerLink="/Dashboard/{{userId}}"><i class="fas fa-home"></i>Home</a></li>
+            <li><a routerLink="/adminCategory"><i class="fas fa-list" ></i>Category</a></li>
+            <li><a routerLink="/adminProduct"><i class="fa fa-cubes"></i>Product</a></li>
+            <li><a routerLink="/adminUser"><i class="fas fa-user"></i>User</a></li>
+            <li><a routerLink="/adminCustomer" ><i class="fas fa-users"  [routerLinkActive]="['activelink']"></i>Customer</a></li>
+            <li><a routerLink="/orderDetails" style="color:#05c9a1"><i class="fas fa-shopping-bag"  [routerLinkActive]="['activelink']"></i>Orders</a></li>
+        </ul>
+    </nav>
+    <nav class="topnav"> 
+        <ul>
+            <li><button (click)="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button></li>
+        </ul>
+    </nav>    
+    <div class="container">
+        <table>
+            <caption>Orders</caption>
+            <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>email</th>
+                <th>Phone</th>
+                <th>Amount</th>
+                <th>Address</th>
+                <th>Payment</th>
+                <th>Quantity</th>
+            </tr>
+            <tr *ngFor="let c of order">
+                <td>{{c.order_id}}</td>
+                <td>{{c.user_id}}</td>
+                <td>{{c.user_email}}</td>
+                <td>{{c.phone}}</td>
+                <td>{{c.price}}</td>
+                <td>{{c.address}}</td>
+                <td>{{c.payment}}</td>
+                <td>{{c.Quantity}}</td>
+            </tr>
+        </table>
+    </div>
+    </div>
+    

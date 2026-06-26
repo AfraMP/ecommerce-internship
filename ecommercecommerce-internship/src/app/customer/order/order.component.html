@@ -1,0 +1,110 @@
+<div class="filterbox">
+    <form [formGroup]="filterForm" id="searchform">
+        <small  class="he" hidden></small>  
+        <div>
+            <input type="text" name="q" formControlName="speak" placeholder="Search"  autofocus>
+            <button  (click)="search()"><i class="fas fa-search"></i></button>
+            <button class="filterbtn"  (click)="filter()" ><i id="ic" class="fas fa-microphone"></i></button>  
+        </div>
+    </form> 
+    <ul>
+        <li class="link" *ngIf="userDisplayname == null"><button (click)="register()">Register</button></li>
+        <li class="link" *ngIf="userDisplayname==null"><button (click)="login(1)">Login</button></li>
+        <li class="link" *ngIf="userDisplayname!=null"><button (click)="logout()">Logout</button></li>
+    </ul>
+</div>
+<nav>
+    <ul style="list-style: none">
+        <li><a routerLink="/homepage">HOME</a></li>
+        <li><a routerLink="/shop">SHOP</a></li>
+        <li><a routerLink="/newArrival">NEW ARRIVALS</a></li>
+        <li><a routerLink="/specialOffer">SPECIAL OFFER</a></li>
+        <li><a routerLink="/myCart">SHOPPING CART</a></li>
+        <li><a routerLink="/myOrder">MY ORDER</a></li>
+    </ul>
+</nav>
+<div class="message" *ngIf="cartEmpty && userDisplayname != null" class="cartEmpty">
+    <i class="fas fa-shopping-cart"></i>
+    <p>Your Shopping cart is empty</p>
+    <p>Once you have added items to your shopping cart, you can check out from here</p>
+    <button class="button" (click)="viewCatalog()">View the Catalog</button>
+</div>
+<div style="background-color: rgba(0, 0, 0, 0.1);">
+    <div class="container">
+        <div class="contain"> 
+            <h1>ORDER DETAILS</h1>
+            <form [formGroup]="orderForm" (ngSubmit)="order()">
+                <table>
+                    <tr class="label">
+                        <td>Name</td>
+                        <td>:</td>
+                        <td style="padding-left:10px; text-transform: uppercase;">{{user}}</td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>:</td>
+                        <td><input type="email" [(ngModel)]="email"  formControlName="email"></td>
+                    </tr>
+                    <tr>
+                        <td >Phone</td>
+                        <td>:</td>
+                        <td><input type="number" formControlName="phone"></td>
+                    </tr>
+                    <tr>
+                        <td>Address</td>
+                        <td>:</td>
+                        <td><textarea formControlName="address" ></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>Product</td>
+                        <td>:</td>
+                        <td style="padding-left:10px">{{Product_name}}</td>
+                    </tr>
+                    <tr class="label">
+                        <td>Product ID</td>
+                        <td>:</td>
+                        <td style="padding-left:10px">{{Product_ID}}</td>
+                    </tr>
+                    <tr>
+                        <td>Quantity</td>
+                        <td>:</td>
+                        <td><input type="number"(change)="updateQuantity()" [(ngModel)]="Quantity" formControlName="Quantity"></td>
+                    </tr>
+                    <tr>
+                        <td>Amount</td>
+                        <td>:</td>
+                        <td><input type="number" [(ngModel)]="actual_price" formControlName="amount" id="amount" readonly></td>
+                    </tr>
+                    <tr>
+                        <td>Payment</td>
+                        <td>:</td>
+                        <td><select id="payment" value="select" formControlName="payment">
+                                <option value="" selected hidden>Select Payment type</option>
+                                <option value="online">Online</option>
+                                <option value="Cash On Delivery">Cash On Delivery</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td [attr.colspan]="3"><button class="button">ORDER</button> </td>
+                    </tr>
+                </table>                  
+            </form>
+        </div>
+    </div>
+</div>
+<footer>
+    <div style="float: right;">
+        <span class="span">ABOUT US</span>
+        <p>We work to provide the best shopping experience for you.</p>
+    </div>
+    <div style="float:left">
+        <span class="span">CONTACT US</span>
+        <ul>
+            <li><i class="fas fa-map-marker"></i> 21 Revolution Street, Bangalore, Karnataka</li>
+            <li><i class="fas fa-phone"></i>  +91 8734453421</li>
+            <li><i class="fas fa-envelope"></i> support@comp.com</li>
+        </ul>
+    </div>
+    <p>&copy; Copyright 2018. All Rights Reserved</p>
+</footer>

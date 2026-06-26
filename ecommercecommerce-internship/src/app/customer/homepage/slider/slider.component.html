@@ -1,0 +1,15 @@
+<div class="contain">
+    <div class="container">
+        <div *ngIf="count != img_list.length" class="a">
+            <img src="../../assets/{{img_list[count]}}">
+            <div class="text">
+                <button class="left" (click)="previous()"><i class="fa fa-arrow-left"></i></button>
+                <button class="right" (click)="next()"><i class="fa fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

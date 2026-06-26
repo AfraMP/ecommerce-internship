@@ -1,0 +1,321 @@
+.container{
+    margin-top: 0px;
+    height: 100vh;
+    background-size: cover;
+    border:1px solid white;
+    color: #05c9a1;
+    font-family: sans-serif;
+}
+h1 {
+    background-color: #fff;
+    margin:0px;
+    font-size: 1.6em;
+}
+.filterbox button {
+    padding:9px 10px
+}
+.search {
+    background-color: #ffffff;
+    border:none
+}
+.filterbox {
+    background-color:#05c9a1;
+    margin-bottom:0;
+    margin-top:0;
+    padding-top:25px;
+    padding-bottom: 25px;
+    border:1px solid white
+}
+ input{
+    height: 30px;
+    width: 40%;
+    margin-left: 28%;
+    border: 1px solid #ffffff;
+    
+}
+select{
+    font-size:1.2em;
+    width:300px;
+    padding:5px 5px
+}
+.item_contain {
+    float: left;  
+    margin-left: 20px;
+    box-shadow: 0px 0px 10px #ababab;
+    width:300px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+.item_contain button{
+    width:300px;
+    height:350px;
+    font-size: 0.9em;
+    background-color: white;
+    outline:none;
+    border:1px solid #fff;
+    margin-bottom: 0px;
+    font-size: 0.9em;
+    background-color: white;
+    outline:none;
+    color: black;
+}
+.item_contain button:hover{
+    background-color: rgba(247, 244, 244, 0.9);
+    box-shadow: 3px 3px 10px #ababab;
+}
+.link i {
+    color:black;
+    font-size:1.2em;
+    float:right;
+    margin-right:10px;
+    padding:4px 4px
+}
+.link i:hover {
+    color: white;
+    border: 2px solid white
+}
+.container{
+    margin-top: 0px;
+    height: 100vh;
+    background-size: cover;
+    border:1px solid white;
+    color: #05c9a1;;
+    font-family: sans-serif;
+}
+.filterbox ul {
+    float: right;
+    margin-top: -35px;
+    margin-right:10px
+}
+.filterbox .link {
+    list-style: none;
+    float: right;
+    margin-right: 10px;
+}
+.link button {
+    background-color: unset;
+    border: unset;
+    font-size: 1.1em;
+}
+.filterbox button {
+    padding:9px 10px;
+} 
+.search {
+    background-color: #ffffff;
+    border:none
+}
+.filterbox {
+    background-color:#05c9a1;;
+    margin-bottom:0;
+    margin-top:0;
+    padding-top:25px;
+    padding-bottom: 25px;
+    border:1px solid white
+}
+select:focus {
+    outline: none;
+    border:2px solid #000;
+}
+.btn {
+    background-color: unset;
+    border:none; 
+    padding-left: 0px;
+    padding-right: 0px;
+    font-family: 'Times New Roman'; 
+    font-size: 1.0em;
+}
+.btn:focus, .btn:active {
+    outline: none;
+}
+input{
+    height: 30px;
+    width: 40%;
+    margin-left: 28%;
+    border: 1px solid #ffffff; 
+ }
+ nav {
+    height:50px
+ }
+ nav ul li {
+     float:left;
+     margin-left: 20px;
+     margin-right: 5px;
+     margin-top: 10px;
+     margin-bottom: 0px;
+ }
+ nav ul li a {
+    padding: 15px 15px;
+    text-decoration: none;
+    color:#000;
+    font-weight: bold;
+ }
+ nav ul li a:hover, .active{
+     background-color: rgba(234, 236, 238, 0.952);
+ }
+.contain {
+    width:98.7%;
+    margin:10px 10px;
+    text-align: center;
+    border:1px solid #fff;
+    background-color: #fff;
+    margin-right:60px;
+    float:left;
+    box-shadow: 0px 0px 10px #ababab;
+    margin-right: 20px;
+}
+select{
+    font-size:0.9em;
+    width:150px;
+    border-radius: 20px;
+    padding:5px 5px;
+    margin-left: 30px;
+}
+.empty {
+    color: #000;
+    font-size: 1.3em;
+    padding-left: 20px;
+}
+b{
+    font-size: 1.5em;
+}
+.changeColor:hover {
+    color: #009879
+}
+
+.changeColor:hover {
+    color: #009879
+}
+.discount {
+    width:45px; 
+    height:30px;
+    padding:10px 5px; 
+    border-radius: 25px; 
+    background-color: rgba(1, 1, 1, 0);
+    position: absolute;
+    margin-left:30px; 
+    color: #fff;
+}
+.fa-certificate {
+    position:absolute; 
+    font-size:3.9em; 
+    color:red
+}
+.cert-icon {
+    position: absolute; 
+    color: #fff;
+    margin:-45px -13px;
+    width:11px; 
+    font-size: 0.3em;
+}
+.discount_price {
+    color: rgb(214, 10, 10);
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.4em;
+    padding-left:10px;
+}
+.category, .category td {
+    margin:0px auto;
+    color:rgb(161, 161, 161);
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+.category hr {
+ width:20px;
+ margin-top: 0px;
+ border:unset;
+ border-bottom: 3px solid rgb(207, 207, 207);
+}
+.product {
+    color:rgb(7, 180, 7);
+    font-size: 1.3em;
+}
+.price {
+    color:rgb(160, 159, 159);
+}
+.message {
+    width: 100%;
+    margin-top: 200px;
+    font-size: 1.3em;
+    text-align: center;
+}
+.fa-shopping-cart {
+    font-size:3em;
+    color:rgb(165, 163, 163)
+}
+.cartEmpty {
+    position:relative;
+    text-align: center;
+    margin-top:200px
+}
+.button {
+    background-color: #05c9a1;;
+    width: 300px;    
+    height:40px;
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 2px 2px 6px #02795f;
+    border: 1px solid #fff;
+}
+.button:hover {
+    box-shadow: none;
+}
+.btn button {
+    width: 250px;
+    margin:unset;
+    margin-bottom: 10px;
+    background-color: #05c9a1;;;
+    color:#fff;
+    font-weight: bold;
+    height: 40px;
+}
+.btn {
+    text-align: center;
+    height: 100px;
+    border: 1px solid #fff;
+}
+.btn button:hover {
+    background-color: #05c9a1;;;
+    box-shadow: 3px 3px 9px rgb(61, 60, 60);
+}
+.btn .remove, .btn .remove:hover {
+    background-color: rgb(252, 54, 54);
+}
+footer {
+    font-size: 1.0em;
+    background-color: rgb(46, 46, 46);
+    margin-bottom: 0px;
+    padding:10px 30px;
+    color:white;
+    height:150px;
+    font-family: sans-serif;
+}
+footer span, footer span+p {
+    padding:0px 40px;
+}
+footer i {
+    color:rgb(235, 164, 72);
+    padding-right: 15px;
+}
+footer li {
+    list-style: none;
+    padding-bottom:5px;
+}
+footer p {
+    clear:both;
+    text-align:center;
+}
+footer hr {
+    border-bottom: 2px solid rgb(77, 77, 77);
+    width:40px;
+}
+footer span {
+    border-bottom:2px solid rgb(235, 164, 72);
+    padding: 5px 0px;
+    margin-left: 40px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color:rgb(235, 164, 72)
+}

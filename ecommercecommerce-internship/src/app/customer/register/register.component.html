@@ -1,0 +1,33 @@
+<div class="loginBox" *ngIf="set_value == 1">
+    <div class="content" >
+        <button class="close" (click)="close()"><i class="fa fa-window-close"></i></button>
+    <form [formGroup]="addForm">
+        <header >Create Account</header>
+            <input type="text" formControlName="firstName" placeholder="First Name">
+        <div class="textbox">
+            <p *ngIf="addForm.get('firstName').touched && addForm.get('firstName').hasError('required')">This field is mandatory</p> 
+        </div>
+            <input type="text" formControlName="lastName" placeholder="Last Name">
+        <div class="textbox">
+            <p *ngIf="addForm.get('lastName').touched && addForm.get('lastName').hasError('required')">This field is mandatory</p> 
+        </div>
+            <input type="text" formControlName="username" placeholder="Username">
+            <div class="textbox">        
+            <p *ngIf="addForm.get('username').touched && addForm.get('username').hasError('required')">Enter a username</p> 
+        </div>
+            <input type="email" formControlName="email" placeholder="Email Address">
+        <div class="textbox">        
+            <p *ngIf="addForm.get('email').touched && addForm.get('email').hasError('required') || addForm.get('email').hasError('email')">Enter a valid Email</p> 
+        </div>
+            <input type="password" formControlName="password" placeholder="Password">
+        <div class="textbox">
+            <p *ngIf="addForm.get('password').touched && addForm.get('password').hasError('required')">Password required</p>
+            <p *ngIf="addForm.get('password').touched && addForm.get('password').hasError('minlength') || addForm.get('password').hasError('maxlength')">Minimum 8 to 16 characters</p> 
+        </div>
+        <button type="submit" (click)="onSubmit()" class="btn" [disabled]="!addForm.valid" >Register</button>
+    </form>
+</div>
+</div>
+<div *ngIf="set_value == 3">
+    <app-customerLogin></app-customerLogin>
+</div>

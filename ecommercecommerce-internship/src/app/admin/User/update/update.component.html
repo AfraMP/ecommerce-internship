@@ -1,0 +1,71 @@
+<div class="main">
+    <nav class="sidenav">
+        <ul>
+            <h1>Shopping Cart</h1>
+            <li><a routerLink="/Dashboard/{{userId}}"><i class="fas fa-home"></i>Home</a></li>
+            <li ><a routerLink="/adminCategory"><i class="fas fa-list" ></i>Category</a></li>
+            <li><a routerLink="/adminProduct" ><i class="fa fa-cubes" ></i>Product</a></li>
+            <li><a routerLink="/adminUser"  style="color:#05c9a1"><i class="fas fa-user"  [routerLinkActive]="['activelink']"></i>User</a></li>
+            <li><a routerLink="/adminCustomer"><i class="fas fa-users"></i>Customer</a></li>
+            <li><a routerLink="/orderDetails"><i class="fas fa-shopping-bag"></i>Orders</a></li>
+        </ul>
+    </nav>
+    <nav class="topnav"> 
+        <ul>
+            <li><button class="logoutBtn" (click)="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button></li>
+        </ul>
+    </nav>    
+    <div class="container">
+        <div class= "section" >
+        <ul>
+            <li><button  class="inactive"  (click)="user()">Users</button></li>
+            <li><button class="inactive" (click)="adduser()">Add User</button></li>
+        </ul>
+        </div>
+        <div style="height:10px">
+            <div class="section" style="padding:15px 0px 30px 20px; background-color:rgba(46, 230, 144, 0.3); border: 2px groove rgba(46, 230, 144, 0.4);color: rgb(22, 139, 84);border-radius: 5px;margin:-10px 0px 10px 40px;width:90%" *ngIf="message">{{message}}</div>
+            <div class="section" style="padding:15px 0px 30px 20px; background-color:rgba(190, 23, 11, 0.3); border: 2px groove rgba(211, 63, 26, 0.4);color: rgb(194, 45, 34);border-radius: 5px;margin:-10px 0px 10px 40px;width:90%" *ngIf="errorMessage">{{errorMessage}}</div>
+        </div>
+        <div class="addForm">
+            <form [formGroup]="addForm">
+                <header >Edit User Information</header>
+                <div class="textbox">
+                    <label>First Name</label>
+                    <input type="text" formControlName="firstName" placeholder="First Name">
+                    <p *ngIf="addForm.get('firstName').touched && addForm.get('firstName').hasError('required')">This field is mandatory</p> 
+                </div>
+                <div class="textbox">
+                    <label>Last Name</label>
+                    <input type="text" formControlName="lastName" placeholder="Last Name">
+                    <p *ngIf="addForm.get('lastName').touched && addForm.get('lastName').hasError('required')">This field is mandatory</p> 
+                </div>
+                <div class="textbox">
+                    <label>Username</label>
+                    <input type="text" formControlName="username" placeholder="Username">
+                    <p *ngIf="addForm.get('username').touched && addForm.get('username').hasError('required')">Enter a username</p> 
+                </div>
+                <div class="textbox">
+                    <label>Email</label>
+                    <input type="email" formControlName="email" placeholder="Email Address">
+                    <p *ngIf="addForm.get('email').touched && addForm.get('email').hasError('required') || addForm.get('email').hasError('email')">Enter a valid Email</p> 
+                </div>
+                <div>
+                    <img width="100px" height="100px" [src]="imgURL" *ngIf="imgURL!=null">
+                    <img src="../../../../{{upload_image}}" width="100px" height="100px" *ngIf="imgURL==null" >
+                </div>
+                <div class="chooseFile" >
+                    <i class="fas fa-file-image"></i>Choose Photo
+                    <input type="file" class="hide_file" (change)="onFileChange($event)">
+                </div>
+                <div>
+                    <button class="upload" name="upload" (click)="onUpload()" value="upload"><i [class.disabledIcon]="imgURL==null" class="fas fa-upload"></i>Upload</button>
+                </div>
+                <p class="ChosenFile">Chosen file:
+                <span style="width:100px;" *ngIf="selectedFile">{{selectedFile.name}}</span></p>  
+                <div>      
+                    <button type="submit" (click)="onSubmit()" style="margin-left: 20%;" class="upload" [class.disabled]="!addForm.valid" [disabled]="!addForm.valid" >Apply Changes</button>
+                </div>
+            </form>   
+            </div>
+</div>
+    

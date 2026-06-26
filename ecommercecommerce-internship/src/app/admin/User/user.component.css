@@ -1,0 +1,238 @@
+.main {
+    left:50%;
+    background-color: #e9e9e9;
+    top:50%;
+    transform:translate(-50% , -50%);
+    position: absolute;
+    height: 100%;
+    width:100%;
+    font-family: sans-serif;
+}
+
+/* navbar */
+
+nav {
+    background-color:  #05c9a1;
+    height: 70px; 
+    width: 100vw;
+    float:right
+}
+nav ul {
+    display:block;
+    margin:0px auto;
+}
+nav ul li {
+    list-style: none;
+}
+
+/* side navbar */
+
+.sidenav {
+    width:10%;
+    position: absolute;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    color:#fff;
+}
+h1 {
+    width: 150px;
+    height:60px;
+    margin-top: 0px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border: 1px solid #05c9a1;
+    background-color: #05c9a1;
+}
+.sidenav ul {
+    text-align: center;
+    margin-left:-25%;
+}
+.sidenav ul li {
+    height:70px;
+    margin-left: 0px;
+    padding:10px 10px;
+    margin:10px 10px;
+}
+.sidenav ul li a{
+    list-style: none;
+    text-decoration: none;
+    font-size:1.3em;
+    color: #fff;
+}
+.sidenav ul li i {
+    display: block;
+    font-size:2.2em;
+    padding-bottom: 5px;
+}
+.activelink {
+    color:#05c9a1;
+}
+.sidenav ul li:hover {
+    border: 1px solid #fff;
+}
+.sidenav ul li a:active, .sidenav ul li a:focus{
+    color: #05c9a1;
+}
+p {
+    text-align:center
+}
+
+/* topnav */
+.topnav ul li {
+ float: right;
+ margin:15px 15px;
+ padding: 10px 10px;
+}
+.topnav ul li button {
+    background-color: rgba(1, 1, 1, 0);
+    padding: 10px 10px;
+    margin:-8px 5px;   
+    color:#fff;
+    font-size:0.9em;
+    box-shadow: none;
+}
+.topnav ul li button i {
+    padding-right: 5px;
+}
+.topnav ul li button:hover {
+    border: 2px solid #fff;
+    padding:8px 8px;
+}
+.container {
+    width:88%;
+    background-color: #fff;
+    box-shadow: 0px 0px 5px rgb(131, 130, 130);
+    height: 91%;
+    margin-top:0px;
+    position:absolute;
+    top:11%;
+    left:11%;
+    padding-left: 10px;
+}
+.section {
+    width: 100%;
+    height:10%; 
+    border:2px solid white;
+    background-color:white;
+    float:left;
+    
+}
+.section ul {
+    padding:0px;
+    margin:15px -11px;
+    max-width: 1000px;
+
+}
+.section li {
+    list-style: none;
+    display: inline;
+    
+}
+.section button {
+    padding: unset;
+    padding:15px 30px;
+    margin:0px;
+    margin-top:-15px;
+    float:left;
+    width:150px;
+    font-size: 1.1em;
+    color:rgba(1, 1, 1, 0.7);
+    box-shadow: none;
+}
+.inactive {
+    background-color: #fff;
+}
+.section li button:hover {
+    background-color: rgba(1, 1, 1, 0.1);
+}
+.section button:active {
+    background-color: rgba(1, 1, 1, 0.1);
+}
+.activenav {
+    background-color: rgba(1, 1, 1, 0.1);
+}
+.content {
+    text-align: right;
+    height:80%;
+    margin: 0px 0px;
+    margin-bottom: 8px;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size:1.6em;
+}
+
+/* table */
+
+table {
+    border-collapse: collapse;
+    min-width: 800px;
+    text-align: center;
+    border: 1px solid#fff;
+    border-bottom: 3px solid #05c9a1;
+    margin-left: 16px;
+}
+tr:nth-of-type(even){
+    background-color: rgba(1, 1, 1, 0.1);
+    border-bottom: 1px solid rgba(1, 1, 1, 0.2);
+    border-top: 1px solid rgba(1, 1, 1, 0.2);
+}
+tr:nth-of-type(last){
+    border-bottom: 9px solid #009879;
+}
+table td {
+    color:#05c9a1;
+}
+table th {
+    min-width: 210px;
+    background-color: #05c9a1;
+    color: #ffffff;
+}
+table td, table th {
+    padding:15px 0px;
+    font-weight: bolder;
+}
+button {
+    width:100%;
+    padding: 10px 90px;
+    margin:5% 100%;
+    background-color: #05c9a1;
+    color: #fff;
+    border:none;
+    box-shadow: 2px 2px 5px #000;
+}
+button:focus {
+    outline:none;
+}
+button:active{
+    box-shadow: none;
+}
+.tableBtn {
+    padding:8px 10px;
+    color:white;
+    border: 1px #fff;
+    box-shadow: 2px 2px 5px #000;
+    font-weight: 600;
+}
+.tableBtn1 {
+    background-color: rgb(31, 167, 13);
+    margin-left: 0px;
+    
+}
+ul+a {
+    float:right;
+    margin-right: 30px; 
+    color:rgb(0, 132, 255); 
+    text-decoration: none;
+}
+.edit {
+    background-color: unset;
+    margin: unset;
+    color:rgb(9, 146, 180);
+    font-weight: bold;
+    padding:unset;
+    width:unset;
+    box-shadow: unset;
+}
+.edit:hover {
+    color:blue
+}

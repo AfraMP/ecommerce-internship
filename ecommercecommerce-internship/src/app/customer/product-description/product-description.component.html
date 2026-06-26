@@ -1,0 +1,85 @@
+<div class="filterbox">
+    <form [formGroup]="filterForm" id="searchform">
+        <small  class="he" hidden></small>  
+        <div>
+            <input type="text" name="q" formControlName="speak" placeholder="Search"  autofocus>
+            <button  (click)="search()"><i class="fas fa-search"></i></button>
+            <button class="filterbtn"  (click)="filter()" ><i id="ic" class="fas fa-microphone"></i></button>  
+        </div>
+    </form> 
+    <ul>
+        <li class="link" *ngIf="userDisplayname == null"><button (click)="register()">Register</button></li>
+        <li class="link" *ngIf="userDisplayname==null"><button (click)="login(1)">Login</button></li>
+        <li class="link" *ngIf="userDisplayname!=null"><button (click)="logout()">Logout</button></li>
+    </ul>
+</div>
+<nav>
+    <ul style="list-style: none">
+        <li><a routerLink="/homepage">HOME</a></li>
+        <li><a routerLink="/shop">SHOP</a></li>
+        <li><a routerLink="/newArrival">NEW ARRIVALS</a></li>
+        <li><a routerLink="/specialOffer">SPECIAL OFFER</a></li>
+        <li><a routerLink="/myCart">SHOPPING CART</a></li>
+        <li><a routerLink="/myOrder">MY ORDER</a></li>
+    </ul>
+</nav>
+<div  *ngFor="let b of productData" >
+    <div class="container">
+        <div *ngFor="let i of imgURL;let indx=index" >
+            <div *ngIf="imgURL[indx]!=null && sildeButton==indx" class="">
+            <img  [src]="i" class="imageSize">
+        </div>
+    </div>
+    <div>
+        <button *ngFor="let i of imgURL;let ind=index" (click)="abc(ind)" [class.sliderBtnActive]="sliderBtn == ind" class="sliderBtn" id="ind"></button>
+    </div>
+</div>
+<div class="contain">
+    <h2 class="desc">Description </h2>
+    <p class="detail description" style="white-space: pre-wrap;">{{b.Description}}</p>
+</div>
+<div class="container" style=" position: unset;width:260px;padding:0px 30px;color:#000; margin: unset;text-align: left;">
+    <div class="detail">
+        <br />
+        <h2>{{b.Product_name}}</h2>
+    </div>
+    <div class="detail">
+        <h3>Amount : </h3>
+        <p *ngIf="b.discount == 0"> {{b.price | currency  :'INR':true:'2.0'}}</p>
+        <p *ngIf="b.discount != 0"><span style="text-decoration: line-through;color:grey">{{b.price* quantityForm.value.changeQuantity | currency :'INR':true:'0.0'}}</span><span class="discount_price">{{(b.price - (b.price * b.discount / 100))*quantityForm.value.changeQuantity | currency :'INR':true:'0.0'}}</span></p>
+    </div> 
+    <div class="detail">
+        <h3>Category : </h3>
+        <p>{{category}}</p>
+    </div>
+    <div class="detail">
+        <form [formGroup]="quantityForm" id="quantity" (change)="updateQuantity()">
+            <label  for="quantity">&nbsp;&nbsp;Quantity</label>
+            <input  type="number" id="quantity" [value]="changeQuantity || 1" formControlName="changeQuantity" >
+        </form>
+        <small class="free">Free Shipping</small>
+        <button (click)="onSubmit(b.Product_ID)"><i class="fas fa-shopping-cart"></i>ADD TO CART</button>
+        <button (click)="onBuy(b.Product_ID)" ><i class="fas fa-shopping-basket"></i>BUY NOW</button>
+    </div>        
+</div>
+<div class="loginBox" *ngIf="login_pop == 1">
+    <app-customerLogin></app-customerLogin>
+</div>
+<div class="loginBox" *ngIf="register_pop == 1">
+    <app-customer-register></app-customer-register>
+</div>
+<footer>
+    <div style="float: right;">
+        <span class="span">ABOUT US</span>
+        <p>We work to provide the best shopping experience for you.</p>
+    </div>
+    <div style="float:left">
+        <span class="span">CONTACT US</span>
+        <ul>
+            <li><i class="fas fa-map-marker"></i> 21 Revolution Street, Bangalore, Karnataka</li>
+            <li><i class="fas fa-phone"></i>  +91 8734453421</li>
+            <li><i class="fas fa-envelope"></i> support@comp.com</li>
+        </ul>
+    </div>
+    <p>&copy; Copyright 2018. All Rights Reserved</p>
+</footer>

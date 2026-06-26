@@ -1,0 +1,140 @@
+
+/* navbar */
+
+nav {
+    background-color:  #05c9a1;
+    height: 70px; 
+    width: 100vw;
+    float:right
+}
+.loginBox {
+    text-align:center;
+    background-color: rgba(0, 0, 0, 0.0);
+    font-family: sans-serif;
+}
+.fa-user-circle {
+    color: #05c9a1;
+    background-color: #fff;
+    font-size: 550%;
+    margin-top:5%;
+    margin-bottom:2%;
+    border: 7px solid rgba(0, 0, 0, 0.6);
+    border-radius: 50px
+}
+
+.loginBox, .content{
+    margin:0px auto;
+    left:50%;
+    top:50%;
+    transform:translate(-50% , -50%);
+    border-radius:10px;
+    position: absolute;
+    height: 100%;
+    width:100%;
+}
+.content {
+    background-color:  #05c9a1;
+    width:30%;
+    height: 75%;
+    position:absolute;
+    border: 2px solid #fff;
+}
+.textbox {
+    text-align: left;
+    height: 1px;
+    margin:0px 90px 10px 90px;
+    background-color: #05c9a1;
+}
+img {
+    margin:0px auto;
+    border-radius:10px;
+    position: relative;
+    width:100%;
+    height: 100%
+}
+input {
+    position:relative;
+    height:30px;
+    font-size:1.0em;
+    width:60%;
+    margin:20px 20px 0px 20px;
+    background-color: #fff;  
+    border:2px solid #000000
+}
+.fa-user, .fa-lock {
+    color: #fff;
+    background-color : #000;
+    font-size:100%;
+    padding:10px;
+    width:20px;
+    border-radius:0px; 
+    position:absolute
+}
+input:active, input:focus {
+    outline:none
+}
+header {
+    font-size:2.1em;
+    margin-top:40px;
+    color: #000;
+}
+p {
+    margin-top:5px;
+    color: #fff;
+    text-align:left;
+    font-size:0.8em;
+    font-family: sans-serif;
+}
+::placeholder{
+    color: #000
+}
+a {
+    text-decoration: none;
+    color:blue
+}
+button {
+    box-shadow: 3px 3px rgb(0, 0, 0, 0.5);
+    width:25%;
+    margin-top:4%;
+    margin-bottom:6%;
+    height:40px;
+    background-color: #fff;
+    border: 3px solid #000;
+    color: #000;
+    font-size:1.0em;
+    font-weight:bold
+}
+button:disabled, button:disabled:hover {
+    border: 2px solid #000;
+    box-shadow: none;
+    color: #000;
+    background-color:rgba(1, 1, 1, 0.5)
+}
+.invalid {
+    text-align: center;
+    margin-bottom: 5px;
+    font-size:1.0em;
+    font-weight: bold;
+    color:red
+}
+.links {
+    margin-bottom: 2%
+}
+button:focus {
+    outline:none
+}
+button:hover {
+    color: #fff;
+}
+.close {
+    all:unset;
+    text-align: right; 
+    margin:20px 20px 0px 400px; 
+}
+ a {
+     color: #fff;
+     font-size:1.2em
+ }
+ a:hover {
+     color:rgb(31, 7, 253);
+ }

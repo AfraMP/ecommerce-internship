@@ -1,0 +1,38 @@
+<div class="main">
+    <nav class="sidenav">
+        <ul>
+            <h1>Shopping Cart</h1>
+            <li><a routerLink="/Dashboard/{{userId}}"><i class="fas fa-home"></i>Home</a></li>
+            <li><a routerLink="/adminCategory"><i class="fas fa-list" ></i>Category</a></li>
+            <li><a routerLink="/adminProduct"><i class="fa fa-cubes"></i>Product</a></li>
+            <li><a routerLink="/adminUser"><i class="fas fa-user"></i>User</a></li>
+            <li><a routerLink="/adminCustomer" style="color:#05c9a1"><i class="fas fa-users"  [routerLinkActive]="['activelink']"></i>Customer</a></li>
+            <li><a routerLink="/orderDetails"><i class="fas fa-shopping-bag"></i>Orders</a></li>
+        </ul>
+    </nav>
+    <nav class="topnav"> 
+        <ul>
+            <li><button (click)="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button></li>
+        </ul>
+    </nav>    
+    <div class="container">
+        <table>
+            <caption>Registered Customers</caption>
+            <tr>
+                <th>Customer ID</th>
+                <th>Username</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+            </tr>
+            <tr *ngFor="let c of customer">
+                <td>{{c.id}}</td>
+                <td>{{c.username}}</td>
+                <td>{{c.firstName}}</td>
+                <td>{{c.lastName}}</td>
+                <td>{{c.email}}</td>
+            </tr>
+        </table>
+    </div>
+    </div>
+    

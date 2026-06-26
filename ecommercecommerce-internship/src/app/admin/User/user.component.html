@@ -1,0 +1,52 @@
+<div class="main">
+    <nav class="sidenav">
+        <ul>
+            <h1>Shopping Cart</h1>
+            <li><a routerLink="/Dashboard/{{userId}}"><i class="fas fa-home"></i>Home</a></li>
+            <li ><a routerLink="/adminCategory"><i class="fas fa-list" ></i>Category</a></li>
+            <li><a routerLink="/adminProduct" ><i class="fa fa-cubes" ></i>Product</a></li>
+            <li><a routerLink="/adminUser" style="color:#05c9a1"><i class="fas fa-user" [routerLinkActive]="['activelink']"></i>User</a></li>
+            <li><a routerLink="/adminCustomer"><i class="fas fa-users"></i>Customer</a></li>
+            <li><a routerLink="/orderDetails"><i class="fas fa-shopping-bag"></i>Orders</a></li>
+        </ul>
+    </nav>
+    <nav class="topnav"> 
+        <ul>
+            <li><button class="logoutBtn" (click)="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button></li>
+        </ul>
+    </nav>    
+    <div class="container">
+        <div class= "section" >
+        <ul>
+            <li><button  class="activenav" (click)="user()"  [routerLinkActive]="['activelink']">Users</button></li>
+            <li><button (click)="adduser()" class="inactive">Add User</button></li>
+        </ul>
+        <a class="editUser" routerLink="/adminEditUser">Edit your Details</a>
+        </div>
+        <div class="addForm">
+            <table>
+                <tr>
+                    <th>User ID</th>
+                    <th>User Name</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Last Login</th>
+                </tr>
+                <tr *ngFor="let a of admin">
+                    <td>{{a.admin_id}}</td>
+                    <td>{{a.username}}</td>
+                    <td>{{a.firstName}}</td>
+                    <td>{{a.lastName}}</td>
+                    <td>{{a.email}}</td>
+                    <td *ngIf="a.date == dateToday">{{a.last_Logged_In | date:'hh:mm'}}</td>
+                    <td *ngIf="a.date != dateToday">{{a.last_Logged_In | date:'dd-mm-yyyy'}}</td>    
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="container" *ngIf="addUser == 2">
+        <app-updateUser></app-updateUser>
+    </div>
+</div>
+    

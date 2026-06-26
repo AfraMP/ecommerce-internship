@@ -1,0 +1,229 @@
+.container{
+    margin-top: 0px;
+    height: 100vh;
+    border:1px solid white;
+    color: #05c9a1;
+    font-family: sans-serif;
+}
+.filterbox button {
+    padding:9px 10px
+}
+.filterbox ul {
+    float: right;
+    margin-top: -35px;
+    margin-right:10px
+}
+.filterbox .link {
+    list-style: none;
+    float: right;
+    margin-right: 10px;
+}
+.link button {
+    background-color: unset;
+    border: unset;
+    font-size: 1.1em;
+}
+.search {
+    background-color: #ffffff;
+    border:none
+}
+.filterbox {
+    background-color:#05c9a1;
+    margin-bottom:0;
+    margin-top:0;
+    padding-top:25px;
+    padding-bottom: 25px;
+    border:1px solid white
+}
+select:focus {
+    outline: none;
+    border:2px solid #000;
+}
+ input{
+    height: 30px;
+    width: 40%;
+    margin-left: 28%;
+    border: 1px solid #ffffff;
+    
+ }
+ nav {
+    height:80px
+ }
+ nav ul li {
+     float:left;
+     margin-left: 20px;
+     margin-right: 5px;
+     margin-top: 10px;
+     margin-bottom: 0px;
+ }
+ nav ul li a {
+    padding: 15px 15px;
+    text-decoration: none;
+    color:#000;
+    font-weight: bold;
+ }
+ nav ul li a:hover, .active{
+     background-color: rgba(234, 236, 238, 0.952);
+ }
+ h1, h4 {
+    text-transform: uppercase;
+}
+select{
+    font-size:0.9em;
+    width:150px;
+    border-radius: 20px;
+    padding:5px 5px;
+    margin-left: 30px;
+}
+.Product_menu tr td button {
+    font-size:1.0em;
+    color: dodgerblue;
+    font-weight: bold;
+    width: 100%;
+    height: 100%;
+}
+.Product_menu tr td button:hover {
+    color:black;
+}
+.Product_menu tr td button:focus {
+    outline: 1px solid #fff;
+    box-shadow: 4px -4px 8px #555454;
+}
+.Product_menu {
+    border:1px solid #555454;
+    font-size:1.2em;
+    width:300px;
+    margin:0px auto;
+    margin-top: 20px;
+}
+.Product_menu th {
+    color:black;
+    background-color: rgba(234, 236, 238, 0.952);
+    border-bottom: 1px solid #c2c1c1;
+}
+.Product_menu td, .Product_menu th {
+    height: 40px;
+}
+.item_contain {
+    width:300px;
+    float: left;  
+    margin-left: 20px;
+}
+.item_contain button{
+    width:300px;
+    height:400px;
+    font-size: 0.9em;margin-bottom:15px;
+    margin-top:20px;
+    background-color: white;
+    border: none;
+    outline:none;
+    border:1px solid #fff;
+    box-shadow: 0px 0px 10px #ababab;
+    color: black
+}
+.item_contain button:hover{
+    background-color: rgba(247, 244, 244, 0.9);
+    box-shadow: 3px 3px 10px #ababab;
+}
+.link i {
+    color:black;
+    font-size:1.2em;
+    float:right;
+}
+.link i {
+    margin-right:10px;
+    padding:4px 4px
+}
+.link i:hover {
+    color: white;
+    border: 2px solid white
+}
+.discount {
+    width:45px; 
+    height:30px;
+    padding:10px 5px; 
+    border-radius: 25px; 
+    background-color: rgba(1, 1, 1, 0);
+    position: absolute;
+    margin-left:30px; 
+    color: #fff;
+}
+.fa-certificate {
+    position:absolute; 
+    font-size:3.9em; 
+    margin-top: -10px;
+    color:red
+}
+.cert-icon {
+    position: absolute; 
+    color: #fff;
+    margin:-45px -13px;
+    width:11px; 
+    font-size: 0.3em;
+}
+.discount_price {
+    color: rgb(214, 10, 10);
+    font-weight: bold;
+    text-align: center;
+    font-size: 1.4em;
+    padding-left:10px;
+}
+.category, .category td {
+    margin:0px auto;
+    color:rgb(161, 161, 161);
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+.category hr {
+ width:20px;
+ margin-top: 0px;
+ border:unset;
+ border-bottom: 3px solid rgb(207, 207, 207);
+}
+.product {
+    color:rgb(7, 180, 7);
+    font-size: 1.3em;
+}
+.price {
+    color:rgb(160, 159, 159);
+}
+footer {
+    font-size: 1.0em;
+    background-color: rgb(46, 46, 46);
+    clear:both;
+    margin-bottom: 0px;
+    padding:10px 30px;
+    color:white;
+    margin-top: 900px;
+    height:150px;
+    font-family: sans-serif;
+}
+footer span, footer span+p {
+    padding:0px 40px;
+}
+footer i {
+    color:rgb(235, 164, 72);
+    padding-right: 15px;
+}
+footer li {
+    list-style: none;
+    padding-bottom:5px;
+}
+footer p {
+    clear:both;
+    text-align:center;
+}
+footer hr {
+    border-bottom: 2px solid rgb(77, 77, 77);
+    width:40px;
+}
+footer span {
+    border-bottom:2px solid rgb(235, 164, 72);
+    padding: 5px 0px;
+    margin-left: 40px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color:rgb(235, 164, 72)
+}

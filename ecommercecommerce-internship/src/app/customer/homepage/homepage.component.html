@@ -1,0 +1,131 @@
+<div class="filterbox">
+    <form [formGroup]="filterForm" id="searchform">
+        <small  class="he" hidden></small>  
+        <div>
+            <input type="text" name="q" formControlName="speak" placeholder="Search"  autofocus>
+            <button  (click)="search()"><i class="fas fa-search"></i></button>
+            <button class="filterbtn"  (click)="filter()" ><i id="ic" class="fas fa-microphone"></i></button>  
+        </div>
+    </form> 
+    <ul>
+        <li class="link" *ngIf="userDisplayname == null"><button (click)="register()">Register</button></li>
+        <li class="link" *ngIf="userDisplayname == null"><button (click)="login(1)">Login</button></li>
+        <li class="link" *ngIf="userDisplayname"><button (click)="logout()">Logout</button></li>
+    </ul>
+</div>
+<nav>
+    <ul style="list-style: none">
+        <li><a routerLink="/homepage" class="active">HOME</a></li>
+        <li><a routerLink="/shop">SHOP</a></li>
+        <li><a routerLink="/newArrival">NEW ARRIVALS</a></li>
+        <li><a routerLink="/specialOffer">SPECIAL OFFER</a></li>
+        <li><a routerLink="/myCart">SHOPPING CART</a></li>
+        <li><a routerLink="/myOrder">MY ORDER</a></li>
+    </ul>
+</nav>
+<div class="container">
+    <app-slider></app-slider>  
+</div>
+<div class="container" style="height:unset" *ngIf="discount_product!=[]">
+    <div class="heading">
+        <p>Special Offers</p>
+    </div>
+    <div class="contain" *ngFor="let d of discount_product; let i = index" >
+        <div class="section box" *ngIf="i<4">
+            <button (click)="onClickProduct(d)">
+                <table width="300">
+                    <tr>
+                        <td>
+                            <div class="discount">
+                                <i class="fa fa-certificate fa-stack-2x"><span class="cert-icon">{{d.discount}}% off</span></i>
+                            </div>
+                            <img [src]="d['image']" height="200" width="200">
+                        </td>
+                    </tr>
+                    <tr class="category">
+                        <td>{{d.Category_name}}</td>
+                        <hr>
+                    </tr>
+                    <tr class="product">
+                        <td>{{d.Product_name}}</td>
+                    </tr> 
+                    <tr>
+                        <td>{{(d.Description | slice:0:75) + '...'}}</td>
+                    </tr>
+                    <tr>
+                        <td class="price"><span style="text-decoration: line-through;">{{d.price | currency :'INR':true:'0.0'}}</span><span class="discount_price">{{d.price - (d.price * d.discount / 100) | currency :'INR':true:'0.0'}}</span></td>
+                    </tr>
+                </table>
+            </button>
+        </div>
+    </div>
+    <button class="viewMore" routerLink="/specialOffer">View More</button>
+</div>
+<div class="container" style="height:unset" *ngIf="newArrival.length != 0">
+    <div class="heading">
+        <p>New Arrivals</p>
+    </div>
+    <div class="contain" *ngFor="let n of newArrival; let i = index">
+        <div class="section box" *ngIf="i<4">
+            <button>
+                <table width="300">
+                    <tr *ngIf="n.discount != 0">
+                        <td>
+                            <div class="discount"><i class="fa fa-certificate fa-stack-2x"><span class="cert-icon">{{n.discount}}% off</span></i></div>
+                            <img [src]="n['image']" height="200" width="200">
+                        </td>
+                    </tr>
+                    <tr *ngIf="n.discount == 0">
+                        <td>
+                            <img [src]="n['image']" height="200" width="200">
+                        </td>
+                    </tr>
+                    <tr class="category">
+                        <td>{{n.Category_name}}</td>
+                        <hr>
+                    </tr>
+                    <tr class="product">
+                        <td>{{n.Product_name}}</td>
+                    </tr> 
+                    <tr>
+                        <td>{{(n.Description | slice:0:75) + '...'}}</td>
+                    </tr>
+                    <tr *ngIf="n.discount != 0">
+                        <td class="price"><span style="text-decoration: line-through;">{{n.price | currency :'INR':true:'0.0'}}</span><span class="discount_price">{{n.price - ( n.price * n.discount / 100 ) | currency :'INR':true:'0.0'}}</span></td>
+                    </tr>
+                    <tr *ngIf="n.discount == 0">
+                        <td><span class="discount_price">{{n.price| currency :'INR':true:'0.0'}}</span></td>
+                    </tr>
+                </table>
+            </button>
+        </div>
+    </div>
+    <button class="viewMore" style="margin-top: 420px;" routerLink="/newArrival">View More</button>
+</div>
+<div class="loginBox" *ngIf="login_pop == 1">
+    <app-customerLogin></app-customerLogin>
+</div>
+<div class="loginBox" *ngIf="register_pop == 1">
+    <app-customer-register></app-customer-register>
+</div>
+<footer>
+    <div style="float: right;">
+        <span class="span">ABOUT US</span>
+        <p>We work to provide the best shopping experience for you.</p>
+    </div>
+    <div style="float:left">
+        <span class="span">CONTACT US</span>
+        <ul>
+            <li><i class="fas fa-map-marker"></i> 21 Revolution Street, Bangalore, Karnataka</li>
+            <li><i class="fas fa-phone"></i>  +91 8734453421</li>
+            <li><i class="fas fa-envelope"></i> support@comp.com</li>
+        </ul>
+    </div>
+    <p>&copy; Copyright 2018. All Rights Reserved</p>
+</footer>
+    
+    
+
+
+    
+    

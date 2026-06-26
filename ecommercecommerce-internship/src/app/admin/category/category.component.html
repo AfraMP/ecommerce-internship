@@ -1,0 +1,71 @@
+<div class="main">
+    <nav class="sidenav">
+        <ul>
+            <h1>Shopping Cart</h1>
+            <li><a routerLink="/Dashboard/{{userId}}"><i class="fas fa-home"></i>Home</a></li>
+            <li ><a routerLink="/adminCategory" style="color:#05c9a1"><i class="fas fa-list"  [routerLinkActive]="['activelink']" ></i>Category</a></li>
+            <li><a routerLink="/adminProduct"><i class="fa fa-cubes"></i>Product</a></li>
+            <li><a routerLink="/adminUser"><i class="fas fa-user"></i>User</a></li>
+            <li><a routerLink="/adminCustomer"><i class="fas fa-users"></i>Customer</a></li>
+            <li><a routerLink="/orderDetails"><i class="fas fa-shopping-bag"></i>Orders</a></li>
+        </ul>
+    </nav>
+    <nav class="topnav"> 
+        <ul>
+            <li><button (click)="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button></li>
+        </ul>
+    </nav>    
+    <div class="container">
+        <button class="button" (click)="newCategory()">Add Category<i class="fas fa-plus"></i></button>
+        <table>
+            <tr>
+                <th>Category ID</th>
+                <th>Category</th>
+                <th [attr.colspan]="2">Edit</th>
+            </tr>
+            <tr *ngFor="let c of category">
+                <td>{{c.Category_ID}}</td>
+                <td>{{c.Category}}</td>
+                <td><button class="tableBtn tableBtn1" (click)="onUpdate(c)">Update</button></td>
+                <td><button class="tableBtn tableBtn2" (click)="onDelete(c.Category_ID)">Delete</button></td>
+            </tr>
+        </table>
+    </div>
+    <div class="addForm" *ngIf="addCategory == 1">
+        <form id="addform" [formGroup]="addCategoryForm">
+            <div class="textbox window">
+                <p>{{message}}</p>
+                <h1>Add Category</h1>
+                <button class="cross" (click)="close()"><i class="fas fa-window-close"></i></button>
+            </div>
+            <div class="textbox">
+            <label for="Category_ID">Category ID</label>
+            <input type="number" id="Category_ID" formControlName="Category_ID">
+            </div>
+            <div class="textbox">
+            <label for="Category_Name">Category Name</label>
+            <input type="text" id="Category_Name" formControlName="Category">
+            </div>
+            <button class="button" (click)="onSubmitCategory()">Add Category</button>    
+        </form>
+    </div>
+    <div class="addForm" *ngIf="addCategory == 2">
+        <form id="addform" [formGroup]="updateCategoryForm">
+            <div class="textbox window">
+                <p>{{message}}</p>
+                <h1>Update Category</h1>
+                <button class="cross" (click)="close()"><i class="fas fa-window-close"></i></button>
+            </div>
+            <div class="textbox">
+            <label for="Category_ID">Category ID</label>
+            <input type="number" id="Category_ID" formControlName="Category_ID" readonly>
+            </div>
+            <div class="textbox">
+            <label for="Category_Name">Category Name</label>
+            <input type="text" id="Category_Name" formControlName="Category">
+            </div>
+            <button class="button" (click)="onUpdateCategory()">Update Category</button>    
+        </form>
+    </div>
+</div>
+    

@@ -1,0 +1,71 @@
+<div class="main">
+    <nav class="sidenav" style="position: fixed;">
+        <ul>
+            <h1>Shopping Cart</h1>
+            <li><a routerLink="/Dashboard/{{userId}}" style="color:#05c9a1"><i class="fas fa-home" [routerLinkActive]="['activelink']"></i>Home</a></li>
+            <li><a routerLink="/adminCategory"><i class="fas fa-list"></i>Category</a></li>
+            <li><a routerLink="/adminProduct"><i class="fa fa-cubes"></i>Product</a></li>
+            <li><a routerLink="/adminUser"><i class="fas fa-user"></i>User</a></li>
+            <li><a routerLink="/adminCustomer"><i class="fas fa-users"></i>Customer</a></li>
+            <li><a routerLink="/orderDetails"><i class="fas fa-shopping-bag"></i>Orders</a></li>
+        </ul>
+    </nav>
+    <nav class="topnav"> 
+        <ul>
+            <li><button (click)="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button></li>
+        </ul>
+    </nav>    
+    <div class="container">
+        <div class="section sectionFloat">
+            <div class="content content1">
+                <i class="fas fa-shopping-cart"></i>
+            <p><span>{{orderCount}}</span><br/>New Orders</p>
+            </div>
+            <a routerLink="/orderDetails">View Details</a>
+        </div>
+        <div class="section sectionFloat">
+            <div class="content content2">
+                <i class="fas fa-archive"></i>
+            <p><span>{{productCount}}</span> <br/>Products</p>
+            </div>
+            <a routerLink="/adminProduct">View Details</a>
+        </div>
+        <div class="section sectionFloat">
+            <div class="content content3">
+                <i class="fas fa-users"></i>
+            <p><span>{{customerCount}}</span><br/>Customers</p>
+            </div>
+            <a routerLink="/adminCustomer">View Details</a>
+        </div>
+        <div class="section sectionFloat">
+            <div class="content content4">
+                <i class="fas fa-user"></i>
+            <p><span>{{adminCount}}</span><br/>Users</p>
+            </div>
+            <a routerLink="/adminUser">View Details</a>
+        </div>
+        <div class="section" style="border: none;">
+            <table>
+                <caption>Latest Customers</caption>
+                <tr>
+                    <th>User ID</th>
+                    <th>Username</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                </tr>
+                <tr *ngFor="let lc of latestCustomer; let i = index">
+                    <td>{{lc.id}}</td>
+                    <td>{{lc.username}}</td>
+                    <td>{{lc.firstName}}</td>
+                    <td>{{lc.lastName}}</td>
+                    <td>{{lc.email}}</td>
+                </tr>
+            </table>
+            <button (click)="customerView()" >View all Customers</button>
+        </div>
+    </div>
+    
+    </div>
+    
+    

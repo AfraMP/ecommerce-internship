@@ -1,0 +1,101 @@
+<div class="filterbox">
+    <form [formGroup]="filterForm" id="searchform">
+        <small  class="he" hidden></small>  
+        <div>
+            <input type="text" name="q" formControlName="speak" placeholder="Search"  autofocus>
+            <button  (click)="search()"><i class="fas fa-search"></i></button>
+            <button class="filterbtn"  (click)="filter()" ><i id="ic" class="fas fa-microphone"></i></button>  
+        </div>
+    </form> 
+    <ul>
+        <li class="link" *ngIf="userDisplayname == null"><button (click)="register()">Register</button></li>
+        <li class="link" *ngIf="userDisplayname==null"><button (click)="login(1)">Login</button></li>
+        <li class="link" *ngIf="userDisplayname!=null"><button (click)="logout()">Logout</button></li>
+    </ul>
+</div>
+<nav>
+    <ul style="list-style: none">
+        <li><a routerLink="/homepage">HOME</a></li>
+        <li><a routerLink="/shop">SHOP</a></li>
+        <li><a routerLink="/newArrival">NEW ARRIVALS</a></li>
+        <li><a routerLink="/specialOffer">SPECIAL OFFER</a></li>
+        <li><a routerLink="/myCart">SHOPPING CART</a></li>
+        <li><a routerLink="/myOrder" class="active">MY ORDER</a></li>
+    </ul>
+</nav>
+<div *ngIf="login_pop == 1">
+    <app-customerLogin></app-customerLogin>
+</div>
+<div class="loginBox" *ngIf="register_pop == 1">
+    <app-customer-register></app-customer-register>
+</div>
+<div class="message" *ngIf="userDisplayname == null">
+    <p>Login to shop</p>
+    <button class="button" (click)="login(1)">LOGIN</button>
+</div>
+<div class="message" *ngIf="orderEmpty && userDisplayname != null" class="cartEmpty">
+    <i class="fas fa-shopping-cart"></i>
+    <p>You have not made any orders yet..... Shop Now</p>
+    <button class="button" (click)="viewCatalog()">View the Catalog</button>
+</div>
+<div *ngIf="!orderEmpty &&  userDisplayname != null" style="background-color: rgba(0, 0, 0, 0.1);">
+    <div class="container">
+        <div class="contain"> 
+            <h1 >MY ORDERS</h1>
+            <div class="item_contain" *ngFor="let c of orderdata; let i = index" >
+                <button (click)="onClickProduct(c)">
+                    <table width="270px" style="font-weight: bold; margin-left: 10px;">
+                        <tr *ngIf="c.discount != 0">
+                            <td>
+                                <div class="discount"><i class="fa fa-certificate fa-stack-2x"><span class="cert-icon">{{c.discount}}% off</span></i></div>
+                                <img [src]="c['images']" height="200" width="200">
+                            </td>
+                        </tr>
+                        <tr *ngIf="c.discount == 0">
+                            <td>
+                                <img [src]="c['images']" height="200" width="200">
+                            </td>
+                        </tr>
+                        <tr class="category">
+                            <td>{{c.Category}}</td>
+                            <hr>
+                        </tr>
+                        <tr class="product">
+                            <td>{{c.Product_name}}</td>
+                        </tr> 
+                        <tr>
+                            <td>{{(c.Description | slice:0:60) + '...'}}</td>
+                        </tr>
+                        <tr *ngIf="c.discount != 0">
+                            <td class="price"><span style="text-decoration: line-through;">{{ c.price * 100 / (100 - c.discount) | currency :'INR':true:'0.0'}}</span><span class="discount_price">{{c.price | currency :'INR':true:'0.0'}}</span></td>
+                        </tr>
+                        <tr *ngIf="c.discount == 0">
+                            <td><span class="discount_price">{{c.price| currency :'INR':true:'0.0'}}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Quantity : {{c.Quantity}}</td>
+                        </tr>
+                    </table>
+                </button>
+                <div class="btn">
+                    <button class="remove" (click)="cancel(c)">CANCEL THE ORDER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer *ngIf="!orderEmpty && userDisplayname != null">
+    <div style="float: right;">
+        <span class="span">ABOUT US</span>
+        <p>We work to provide the best shopping experience for you.</p>
+    </div>
+    <div style="float:left">
+        <span class="span">CONTACT US</span>
+        <ul>
+            <li><i class="fas fa-map-marker"></i> 21 Revolution Street, Bangalore, Karnataka</li>
+            <li><i class="fas fa-phone"></i>  +91 8734453421</li>
+            <li><i class="fas fa-envelope"></i> support@comp.com</li>
+        </ul>
+    </div>
+    <p>&copy; Copyright 2018. All Rights Reserved</p>
+</footer>

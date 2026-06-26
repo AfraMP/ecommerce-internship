@@ -1,0 +1,26 @@
+
+<div class="loginBox">
+    <nav></nav>
+    <div class="content">
+    <i class="fa fa-user-circle" aria-hidden="true"></i>
+    <header>Administrator Area</header>
+    <div class="invalid">{{message}}</div>
+    <div *ngIf=!message style="height:13px"></div>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="textbox">
+            <i class="fas fa-user"></i>
+        <input type="username" placeholder="Username" formControlName="username" name="username" autocomplete="off">
+    </div>
+    <div class="textbox">
+        <i class="fas fa-lock"></i>
+        <input type="password" formControlName="password" placeholder="Enter Password" name="passwordValue" autocomplete="new-password" >
+    </div> 
+    <div>
+        <button class="btn" [disabled]="!loginForm.valid" >LOGIN</button>
+    </div>
+    </form>
+    <div class="links">
+        <a routerLink="/adminForgotPassword">Forgot Password&#63;</a>
+    </div>
+    </div>
+</div>

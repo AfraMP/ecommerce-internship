@@ -1,0 +1,93 @@
+<div class="filterbox">
+    <form [formGroup]="filterForm" id="searchform">
+        <small  class="he" hidden></small>  
+        <div>
+            <input type="text" name="q" formControlName="speak" placeholder="Search"  autofocus>
+            <button  (click)="search()"><i class="fas fa-search"></i></button>
+            <button class="filterbtn"  (click)="filter()" ><i id="ic" class="fas fa-microphone"></i></button>
+        </div>
+    </form> 
+    <ul>
+        <li class="link" *ngIf="userDisplayname == null"><button (click)="register()">Register</button></li>
+        <li class="link" *ngIf="userDisplayname == null"><button (click)="login(1)">Login</button></li>
+        <li class="link" *ngIf="userDisplayname"><button (click)="logout()">Logout</button></li>
+    </ul>
+</div>
+<nav style="width:100vw;height: 60px;">
+    <ul style="list-style: none;padding-bottom: 30px;">
+        <li><a routerLink="/homepage">HOME</a></li>
+        <li><a routerLink="/shop"><button class="btn" (click)="onClickOfShop()">SHOP</button></a></li>
+        <li><a routerLink="/newArrival">NEW ARRIVALS</a></li>
+        <li><a routerLink="/specialOffer" class="active">SPECIAL OFFER</a></li>
+        <li><a routerLink="/myCart">SHOPPING CART</a></li>
+        <li><a routerLink="/myOrder">MY ORDER</a></li>
+    </ul>
+</nav>
+<div class="container">
+    <div style="border:1px solid #fff;box-shadow: 0px 0px 10px #ababab; background-color: #fff;width:345px;height:500px;float:left;margin:10px 40px;margin-left: 60px; text-align: center;">
+        <table class="Product_menu" >
+            <tr >
+                <th>Category Available</th>
+            </tr>
+            <tr *ngFor="let p of category">
+                <td><button style="background-color: #fff;border: none;" (click)="category_side(p.Category_ID)">{{p.Category}}</button></td>
+            </tr>
+        </table>
+    </div>
+    <div style="width:986px;margin:10px 0px;border:1px solid #fff;background-color: #fff;box-shadow: 0px 0px 10px #ababab; margin-right:60px;float:left;"> 
+        <div class="item_contain" *ngFor="let c of discount_product; let i = index" (click)="onClickProduct(c)">
+            <button >
+                <table width="270" style="font-weight: bold; margin-left: 10px;">
+                    <tr *ngIf="c.discount != 0">
+                        <td>
+                            <div class="discount"><i class="fa fa-certificate fa-stack-2x"><span class="cert-icon">{{c.discount}}% off</span></i></div>
+                            <img [src]="c['image']" height="200" width="200">
+                        </td>
+                    </tr>
+                    <tr *ngIf="c.discount == 0">
+                        <td>
+                            <img [src]="c['image']" height="200" width="200">
+                        </td>
+                    </tr>
+                    <tr class="category">
+                        <td>{{c.Category}}</td>
+                        <hr>
+                    </tr>
+                    <tr class="product">
+                        <td>{{c.Product_name}}</td>
+                    </tr> 
+                    <tr>
+                        <td>{{(c.Description | slice:0:60) + '...'}}</td>
+                    </tr>
+                    <tr *ngIf="c.discount != 0">
+                        <td class="price"><span style="text-decoration: line-through;">{{c.price | currency :'INR':true:'0.0'}}</span><span class="discount_price">{{ c.price - (c.price * c.discount / 100) | currency :'INR':true:'0.0'}}</span></td>
+                    </tr>
+                    <tr *ngIf="c.discount == 0">
+                        <td><span class="discount_price">{{c.price| currency :'INR':true:'0.0'}}</span></td>
+                    </tr>
+                </table>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="loginBox" *ngIf="login_pop == 1">
+    <app-customerLogin></app-customerLogin>
+</div>
+<div class="loginBox" *ngIf="register_pop == 1">
+    <app-customer-register></app-customer-register>
+</div>
+<footer>
+    <div style="float: right;">
+        <span class="span">ABOUT US</span>
+        <p>We work to provide the best shopping experience for you.</p>
+    </div>
+    <div style="float:left">
+        <span class="span">CONTACT US</span>
+        <ul>
+            <li><i class="fas fa-map-marker"></i> 21 Revolution Street, Bangalore, Karnataka</li>
+            <li><i class="fas fa-phone"></i>  +91 8734453421</li>
+            <li><i class="fas fa-envelope"></i> support@comp.com</li>
+        </ul>
+    </div>
+    <p>&copy; Copyright 2018. All Rights Reserved</p>
+</footer>

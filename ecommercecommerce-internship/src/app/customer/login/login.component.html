@@ -1,0 +1,34 @@
+<div class="loginBox" *ngIf="set_value == 1">
+    <div class="content">
+        <button class="close" (click)="close()"><i class="fa fa-window-close"></i></button>
+        <i class="fa fa-user-circle" aria-hidden="true"></i>
+        <header>SIGN IN</header>
+        <div class="invalid">{{message}}</div>
+        <div *ngIf=!message style="height:13px"></div>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">  
+            <div class="textbox">
+                <i class="fas fa-user"></i>
+                <input type="username" placeholder="Username" formControlName="username" name="username" autocomplete="off">
+            </div>
+            <div class="textbox">
+                <i class="fas fa-lock"></i>
+                <input type="password" formControlName="password" placeholder="Enter Password" name="passwordValue" autocomplete="new-password">
+            </div> 
+            <div>
+                <button class="btn" [class.disabledclass]="!loginForm.valid" [disabled]="!loginForm.valid" >LOGIN</button>
+            </div>
+        </form>
+        <div class="links">
+            <a (click)="forgotPassword()">Forgot Password&#63;</a>
+        </div>
+        <div class="links">Don't have an account&#63;
+            <a (click)="register()">Register now</a>
+        </div>
+    </div>
+</div>
+<div *ngIf="set_value == 2">
+    <app-customer-forgot-password></app-customer-forgot-password>
+</div>
+<div *ngIf="set_value == 3">
+    <app-customer-register></app-customer-register>
+<div>

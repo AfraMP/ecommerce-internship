@@ -1,0 +1,120 @@
+<div class="main">
+    <nav class="sidenav">
+        <ul>
+            <h1>Shopping Cart</h1>
+            <li><a routerLink="/Dashboard/{{userId}}"><i class="fas fa-home"></i>Home</a></li>
+            <li ><a routerLink="/adminCategory"><i class="fas fa-list" ></i>Category</a></li>
+            <li><a routerLink="/adminProduct"  style="color:#05c9a1"><i class="fa fa-cubes" [routerLinkActive]="['activelink']" ></i>Product</a></li>
+            <li><a routerLink="/adminUser"><i class="fas fa-user"></i>User</a></li>
+            <li><a routerLink="/adminCustomer"><i class="fas fa-users"></i>Customer</a></li>
+            <li><a routerLink="/orderDetails"><i class="fas fa-shopping-bag"></i>Orders</a></li>
+        </ul>
+    </nav>
+    <nav class="topnav"> 
+        <ul>
+            <li><button class="logoutBtn" (click)="logout()"><i class="fas fa-sign-out-alt"></i>Logout</button></li>
+        </ul>
+    </nav>    
+    <div class="container">
+        <div class="section" style="padding:15px 0px 30px 20px; background-color:rgba(46, 230, 144, 0.3); border: 2px groove rgba(46, 230, 144, 0.4);color: rgb(22, 139, 84);border-radius: 5px;margin:10px 0px 10px 40px;width:90%" *ngIf="message">{{message}}</div>
+        <button class="button" (click)="newProduct()">Add Product<i class="fas fa-plus"></i></button>
+        <table>
+            <tr>
+                <th>Category</th>
+                <th>Brand</th>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Image</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th [attr.colspan]="2">Edit</th>
+            </tr>
+            <tr [class.hidden]="i<lastproduct-7"  [class.hidden2]="i>=lastproduct" *ngFor="let p of product; let i = index">
+                <td *ngIf="i>=lastproduct-7 && i<lastproduct">{{p.Category}}</td>
+                <td *ngIf="i>=lastproduct-7 && i<lastproduct">{{p.Brand}}</td>
+                <td *ngIf="i>=lastproduct-7 && i<lastproduct">{{p.Product_ID}}</td>
+                <td *ngIf="i>=lastproduct-7 && i<lastproduct">{{p.Product_name}}</td>
+                <td *ngIf="i>=lastproduct-7 && i<lastproduct"><img [src]="p['image']" height="50" width="50"></td>
+                <td *ngIf="i>=lastproduct-7 && i<lastproduct">{{p.price}}</td>
+                <td *ngIf="p.Quantity == 0 && i>=lastproduct-7 && i<lastproduct">Out Of Stock</td>
+                <td *ngIf="p.Quantity > 0 && i>=lastproduct-7 && i<lastproduct">InStock</td>
+                <td><button *ngIf="i>=lastproduct-7 && i<lastproduct" class="tableBtn tableBtn1" (click)="update(p.Product_ID)" >Update</button></td>
+                <td><button *ngIf="i>=lastproduct-7 && i<lastproduct" class="tableBtn tableBtn2" (click)="delete(p.Product_ID)">Delete</button></td>
+            </tr>
+        </table>
+        <div style="text-align: center;">
+        <button class="pagination" [class.pageActive]="CurrentPage==btn" (click)="nextpage(btn)" *ngFor="let btn of buttons">{{btn}}</button>
+    </div>
+    </div>
+    <div class="addForm" *ngIf="addProduct == 1">
+        <form id="addform" [formGroup]="addProductForm">
+            <div class="window textbox">
+                <h1>Add Product</h1>
+                <button class="cross" (click)="close()"><i class="fas fa-window-close"></i></button>
+            </div>
+            <div class="textbox desc">
+                <label for="Description">Description</label>
+                <textarea id="Description" formControlName="Description"></textarea>
+                <div class="discount">
+                <label for="discount">Discount</label>
+                <input type="number" id="discount" formControlName="discount">
+                </div>
+            </div>
+            <div class="textbox">
+            <label for="Category">Category</label>
+            <select id="Category" formControlName="Category">
+                <option hidden>Choose an option</option>
+                <option *ngFor="let c of category">{{c.Category}}</option>
+            </select>
+            </div>
+            <div class="textbox">
+                <label for="Brand">Brand</label>
+                <input type="text" id="Brand" formControlName="Brand">
+            </div>
+            <div class="textbox">
+                <label for="Product_ID">Product ID</label>
+                <input type="number" id="Product_ID" formControlName="Product_ID">
+            </div>
+            <div class="textbox">
+            <label for="Product_name">Product Name</label>
+            <input type="text" id="Product_name" formControlName="Product_name">
+            </div>
+            <div class="textbox">
+                <label for="price">price</label>
+                <input type="number" id="price" formControlName="price">
+            </div>
+            <div class="textbox">
+                <label for="Quantity">Quantity</label>
+                <input type="number" id="Quantity" formControlName="Quantity">
+            </div>
+            <div class="images">
+                <div *ngFor="let i of imgURL;let indx=index" class="Brandimage" >
+                    <div *ngIf="imgURL[indx]!=''">
+                    <img  [src]="i" class="imageSize"><div style="position: fixed;">
+                    <button class="deleteIcon" id="{{indx}}" #filesAmount (click)="deleteButtonEvent(filesAmount)">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <div class="textbox" style="width:910px">
+                <div class="chooseFile ">
+                    <i class="fa fa-file-image"></i>
+                    Choose Photo
+                <input type="file" name="file" multiple #fileInput class="hide_file" (click)="fileInput.value=null" formControlName="file" (change)="onFileChange($event)">
+                </div>
+                 <p class="file">Files <small *ngIf="filesAmount">{{filesAmount}}</small></p>
+                 <div class="Upload">
+                    <button  [disabled]="imgURL.length==0" (click)="onUpload(this.addProductForm.value.Product_ID)" value="upload">Upload</button>
+                </div>
+            </div>
+            <div class="Submit">
+                <button style="float: none;" (click)="onSubmitProduct()"  [disabled]="!addProductForm.valid" (click)="onSubmitProduct()">Add Category</button>    
+            </div>
+        </form>
+    </div>
+    <div class="addForm" *ngIf="addProduct == 2">
+    <app-update></app-update>
+    </div>
+</div>
